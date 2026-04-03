@@ -25,6 +25,8 @@ class AudioPlayer {
   async speak(text, emotion = 'neutral', whisper = false) {
     if (!text || text.trim() === '') return
 
+    this.stop() // Interrupt currently playing speech
+    
     this.queue.push({ text, emotion, whisper })
     if (!this.isPlaying) {
       this.processQueue()
@@ -65,9 +67,8 @@ class AudioPlayer {
 
       await this.playBuffer(audioBuffer)
     } catch (err) {
-      console.warn('Speech synthesis failed:', err, 'Falling back to native browser synthesis.')
-      // Fallback
-      await this.playNativeTTS(text, emotion)
+      console.warn('Speech synthesis failed:', err)
+      // Removed native fallback as Coqui TTS is strictly required
     }
 
     // Continue queue
@@ -91,36 +92,16 @@ class AudioPlayer {
     })
   }
 
-  playNativeTTS(text, emotion) {
-    return new Promise((resolve) => {
-      const utterance = new SpeechSynthesisUtterance(text)
-      
-      const voices = window.speechSynthesis.getVoices()
-      // try to find a female English voice, Microsoft Zira or Google UK English Female
-      const preferredVoices = voices.filter(v => 
-        (v.name.includes('Zira') || v.name.includes('Female')) && v.lang.startsWith('en')
-      )
-      if (preferredVoices.length > 0) {
-        utterance.voice = preferredVoices[0]
-      }
-
-      utterance.rate = 1.0
-      utterance.pitch = 1.0
-
-      if (emotion === 'happy' || emotion === 'excited') utterance.pitch = 1.2
-      if (emotion === 'sad') utterance.pitch = 0.8
-
-      utterance.onend = resolve
-      utterance.onerror = resolve
-
-      window.speechSynthesis.speak(utterance)
-    })
-  }
 
   stop() {
     this.queue = []
     if (this.currentSource) {
-      this.currentSource.stop()
+      try {
+        this.currentSource.stop()
+        this.currentSource.disconnect()
+      } catch (err) {
+        // Source might already be stopped
+      }
       this.currentSource = null
     }
     this.isPlaying = false

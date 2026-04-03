@@ -77,10 +77,11 @@ def synthesize():
         volume = 1.10
     elif emotion == 'thinking':
         rate = 0.9
-        # prepend "hmm... " handled by frontend
+        if not text.lower().startswith("hmm"):
+            text = "hmm... " + text
     elif emotion == 'jealous':
         rate = 0.95
-        pitch = 0.98
+        pitch = 1.0 # cold flat tone
 
     # Apply whisper param if needed
     if data.get('whisper'):
