@@ -1,0 +1,200 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══ RAVEN Global Styles ═══ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  font-family: 'Inter', system-ui, sans-serif;
+  color: #E8E6F0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ═══ Drag Region ═══ */
+.drag-region {
+  -webkit-app-region: drag;
+}
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* ═══ Glassmorphism Base ═══ */
+.glass {
+  background: rgba(10, 10, 18, 0.88);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(127, 119, 221, 0.15);
+}
+
+.glass-card {
+  background: rgba(20, 18, 35, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(127, 119, 221, 0.1);
+  border-radius: 12px;
+}
+
+/* ═══ Scrollbar ═══ */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(127, 119, 221, 0.3); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(127, 119, 221, 0.5); }
+
+/* ═══ Glow Effects ═══ */
+.glow-purple {
+  box-shadow: 0 0 20px rgba(127, 119, 221, 0.15),
+              0 0 60px rgba(127, 119, 221, 0.05);
+}
+
+.glow-ember {
+  box-shadow: 0 0 20px rgba(216, 90, 48, 0.2);
+}
+
+.text-glow {
+  text-shadow: 0 0 20px rgba(127, 119, 221, 0.4);
+}
+
+/* ═══ Message Bubbles ═══ */
+.msg-raven {
+  background: linear-gradient(135deg, rgba(127, 119, 221, 0.12), rgba(15, 110, 86, 0.08));
+  border: 1px solid rgba(127, 119, 221, 0.15);
+  border-radius: 16px 16px 16px 4px;
+}
+
+.msg-user {
+  background: linear-gradient(135deg, rgba(216, 90, 48, 0.1), rgba(127, 119, 221, 0.05));
+  border: 1px solid rgba(216, 90, 48, 0.15);
+  border-radius: 16px 16px 4px 16px;
+}
+
+/* ═══ Input ═══ */
+.raven-input {
+  background: rgba(15, 15, 25, 0.8);
+  border: 1px solid rgba(127, 119, 221, 0.2);
+  border-radius: 24px;
+  transition: all 0.3s ease;
+}
+.raven-input:focus {
+  outline: none;
+  border-color: rgba(127, 119, 221, 0.5);
+  box-shadow: 0 0 20px rgba(127, 119, 221, 0.1);
+}
+
+/* ═══ Buttons ═══ */
+.raven-btn {
+  background: linear-gradient(135deg, #7F77DD, #6560B8);
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.raven-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(127, 119, 221, 0.3);
+}
+.raven-btn:active { transform: translateY(0); }
+
+/* ═══ Suggestion Pills ═══ */
+.pill {
+  background: rgba(127, 119, 221, 0.1);
+  border: 1px solid rgba(127, 119, 221, 0.2);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 12px;
+  color: #B0ABDE;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.pill:hover {
+  background: rgba(127, 119, 221, 0.2);
+  border-color: rgba(127, 119, 221, 0.4);
+  color: #E8E6F0;
+}
+
+/* ═══ Emotion Badge ═══ */
+.emotion-badge {
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.emotion-happy { background: rgba(255, 215, 0, 0.15); color: #FFD700; }
+.emotion-sad { background: rgba(100, 149, 237, 0.15); color: #6495ED; }
+.emotion-angry { background: rgba(220, 50, 50, 0.15); color: #DC3232; }
+.emotion-jealous { background: rgba(0, 200, 150, 0.15); color: #00C896; }
+.emotion-thinking { background: rgba(127, 119, 221, 0.15); color: #7F77DD; }
+.emotion-excited { background: rgba(255, 165, 0, 0.15); color: #FFA500; }
+.emotion-surprised { background: rgba(255, 105, 180, 0.15); color: #FF69B4; }
+.emotion-neutral { background: rgba(150, 150, 170, 0.15); color: #9696AA; }
+
+/* ═══ Typing indicator ═══ */
+.typing-dot {
+  animation: typingBounce 1.4s ease-in-out infinite;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typingBounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-6px); opacity: 1; }
+}
+
+/* ═══ Avatar Animations ═══ */
+.avatar-container {
+  filter: drop-shadow(0 0 15px rgba(127, 119, 221, 0.2));
+}
+
+.avatar-idle {
+  animation: breathe 4s ease-in-out infinite;
+}
+
+/* ═══ Transitions ═══ */
+.slide-in {
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ═══ MiniOrb ═══ */
+.mini-orb {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  cursor: pointer;
+  animation: orbPulse 2s ease-in-out infinite;
+}
+
+.orb-neutral { background: radial-gradient(circle, #9B93E8, #7F77DD, #5A54A0); }
+.orb-happy { background: radial-gradient(circle, #FFE066, #FFD700, #CC9900); }
+.orb-sad { background: radial-gradient(circle, #87AADF, #6495ED, #4A70B5); }
+.orb-angry { background: radial-gradient(circle, #F06060, #DC3232, #A02020); }
+.orb-excited { background: radial-gradient(circle, #FFB347, #FFA500, #CC8400); }
+.orb-jealous { background: radial-gradient(circle, #33DDAA, #00C896, #009970); }
+.orb-thinking { background: radial-gradient(circle, #9B93E8, #7F77DD, #5A54A0); }
+.orb-surprised { background: radial-gradient(circle, #FF85B8, #FF69B4, #CC4488); }
+
+/* ═══ Settings Panel ═══ */
+.settings-overlay {
+  animation: fadeIn 0.2s ease-out;
+}
