@@ -1,4 +1,4 @@
-# RAVEN — Real-time Adaptive Voice & Emotion Network
+﻿# RAVEN â€” Real-time Adaptive Voice & Emotion Network
 
 RAVEN is a specialized Desktop AI companion designed to provide a deeply human and expressive interaction experience. 
 
